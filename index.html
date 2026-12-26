@@ -1,754 +1,791 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>静夜象棋 · 离线皮卡鱼引擎与专业中国象棋复盘工具</title>
-  <meta name="description" content="静夜象棋 v0.9.1 安卓离线独立版：内置 2026-09-25 官方皮卡鱼引擎与 50.7MB NNUE 权重、剑过无声 58 万+ 离线开局库、多分支拆棋树、三站棋谱直搜与 216+ 套国风皮肤。" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      var t = 'light';
+      try { if (localStorage.getItem('jy.theme') === 'dark') t = 'dark'; } catch (_) {}
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.documentElement.style.colorScheme = t;
+    }());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>静夜象棋 - 专为专业棋手拆棋备赛而生</title>
+  <meta name="description" content="静夜象棋专为中国象棋专业棋手拆棋备赛而生，无连线功能。直连东萍象棋网、棋者象棋全量棋谱库，支持多分支树形复盘与定向备赛；加入官方 QQ 群 1073738233 免费领取 1 个月 2 核云算力。">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <style>
     :root {
-      --bg-deep: #120f0d;
-      --bg-elevated: #1b1613;
-      --bg-card: #211b17;
-      --paper: #f6ead6;
-      --paper-soft: #efe0c6;
-      --gold: #d2ad74;
-      --gold-dim: rgba(210, 173, 116, 0.22);
-      --crimson: #b91c1c;
-      --crimson-bright: #dc2626;
-      --ink-light: #f5ede0;
-      --ink-muted: #b9aa96;
-      --ink-dark: #2b1810;
-      --border: rgba(210, 173, 116, 0.16);
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-band: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --brand: #c81e1e;
+      --brand-hover: #a51818;
+      --brand-soft: rgba(200, 30, 30, 0.08);
+      --brand-ring: rgba(200, 30, 30, 0.22);
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.09);
+      --blue: #1d4ed8;
+      --blue-soft: rgba(29, 78, 216, 0.09);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html.dark {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --bg-band: #1e293b;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --brand: #ef4444;
+      --brand-hover: #dc2626;
+      --brand-soft: rgba(239, 68, 68, 0.14);
+      --brand-ring: rgba(239, 68, 68, 0.28);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --nav-bg: rgba(15, 23, 42, 0.86);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--ink-light);
-      line-height: 1.68;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 18% 8%, rgba(185, 28, 28, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(210, 173, 116, 0.12), transparent 40%),
-        linear-gradient(rgba(210, 173, 116, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(210, 173, 116, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* Top Nav */
-    .nav {
+    /* Glass sticky navbar (Pikafish-inspired) */
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(18, 15, 13, 0.82);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--card-border);
     }
     .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.06em;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.01em;
     }
     .brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
-    .brand-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--gold);
-      border: 1px solid var(--gold-dim);
-      background: rgba(210, 173, 116, 0.08);
+    .ver-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
       padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+      border-radius: 99px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.94rem;
-      color: var(--ink-muted);
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-2);
     }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-cta {
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 99px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: border-color .15s, color .15s;
+    }
+    .theme-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .nav-dl {
+      background: var(--brand);
+      color: #fff;
       padding: 8px 18px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #fff !important;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: transform 0.15s ease, background 0.15s ease;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px var(--brand-ring);
+      transition: background .15s, transform .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .nav-cta:hover {
-      background: var(--crimson-bright);
-      transform: translateY(-1px);
+    .nav-dl:hover { background: var(--brand-hover); transform: translateY(-1px); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* Hero */
+    /* Hero section (Pikafish centered iconic style) */
     .hero {
-      padding: 64px 0 56px;
+      position: relative;
+      padding: 72px 0 64px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 260px at 50% 0%, var(--brand-soft), transparent 72%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 48px;
-      align-items: center;
+    .hero-logo {
+      width: 118px;
+      height: 118px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      margin-bottom: 22px;
     }
-    .eyebrow {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(185, 28, 28, 0.14);
-      border: 1px solid rgba(220, 38, 38, 0.35);
-      color: #fca5a5;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444;
-    }
-    h1 {
-      font-size: clamp(2.4rem, 4.8vw, 3.6rem);
-      line-height: 1.15;
-      letter-spacing: 0.04em;
-      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-ring);
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff8eb 10%, #e4c38e 90%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .hero-sub {
-      font-size: 1.12rem;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-      max-width: 560px;
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(36px, 5.4vw, 54px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
-    .hero-pills {
+    .hero-tagline {
+      margin: 14px auto 0;
+      font-size: clamp(18px, 2.3vw, 22px);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hero-desc {
+      margin: 14px auto 0;
+      max-width: 680px;
+      font-size: 15.5px;
+      color: var(--text-2);
+    }
+    .hero-note {
+      margin: 10px auto 0;
+      max-width: 640px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+    .hero-cta {
+      margin-top: 30px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-    .pill {
-      font-size: 0.84rem;
-      color: var(--paper);
-      background: rgba(246, 234, 214, 0.06);
-      border: 1px solid var(--border);
-      padding: 6px 13px;
-      border-radius: 999px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
-      align-items: center;
     }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #c81e1e, #991b1b);
+      background: var(--brand);
       color: #fff;
+      padding: 13px 28px;
+      border-radius: 99px;
+      font-size: 15.5px;
       font-weight: 700;
-      font-size: 1.02rem;
-      box-shadow: 0 12px 30px rgba(185, 28, 28, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.48);
-    }
-    .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 14px 22px;
-      border-radius: 14px;
-      background: rgba(210, 173, 116, 0.08);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold);
-      font-weight: 600;
-      font-size: 0.96rem;
-      transition: background 0.18s ease;
+      box-shadow: 0 10px 26px var(--brand-ring);
+      transition: background .15s, transform .15s;
     }
-    .btn-secondary:hover {
-      background: rgba(210, 173, 116, 0.16);
+    .btn-primary:hover { background: var(--brand-hover); transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 13px 26px;
+      border-radius: 99px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: border-color .15s, transform .15s;
     }
-    .hero-meta {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: #8f806e;
-    }
+    .btn-secondary:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
 
-    /* Phone Mockup */
-    .phone-wrap {
-      display: flex;
-      justify-content: center;
-    }
-    .phone-frame {
-      width: 320px;
-      max-width: 100%;
-      padding: 11px;
-      border-radius: 38px;
-      background: linear-gradient(160deg, #3c322a, #171310);
-      border: 1px solid rgba(210, 173, 116, 0.28);
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-    }
-    .phone-screen {
-      border-radius: 28px;
-      overflow: hidden;
-      background: var(--paper);
-    }
-    .phone-screen img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* Stats Strip */
-    .stats {
-      margin: 20px 0 64px;
+    /* 4-column feature cards directly below hero (Pikafish signature rhythm) */
+    .feat-grid {
+      margin-top: 52px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 18px;
-      text-align: center;
-    }
-    .stat-num {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .stat-label {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
-
-    /* Section Headings */
-    section { padding: 54px 0; }
-    .sec-head {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .sec-kicker {
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .sec-title {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      font-weight: 800;
-      color: #fff6e8;
-      margin-bottom: 10px;
-    }
-    .sec-desc {
-      color: var(--ink-muted);
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 0.96rem;
-    }
-
-    /* Feature Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
+      text-align: left;
     }
     .feat-card {
-      background: linear-gradient(180deg, rgba(35, 29, 24, 0.95), rgba(26, 21, 18, 0.95));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      transition: transform .18s, border-color .18s;
     }
-    .feat-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(210, 173, 116, 0.42);
-    }
+    .feat-card:hover { transform: translateY(-3px); border-color: var(--brand-ring); }
     .feat-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      background: rgba(185, 28, 28, 0.16);
-      border: 1px solid rgba(220, 38, 38, 0.3);
-      color: #f87171;
-      margin-bottom: 16px;
+      font-size: 20px;
+      margin-bottom: 14px;
     }
+    .icon-red { background: var(--brand-soft); color: var(--brand); }
+    .icon-amber { background: var(--accent-soft); color: var(--accent); }
+    .icon-blue { background: var(--blue-soft); color: var(--blue); }
     .feat-card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #fff6e8;
-      margin-bottom: 10px;
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 800;
     }
     .feat-card p {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--text-2);
+      line-height: 1.65;
     }
 
-    /* Engine Specs Panel */
-    .spec-panel {
+    /* Section bands */
+    .band {
+      padding: 76px 0;
+      border-top: 1px solid var(--card-border);
+    }
+    .band-alt { background: var(--bg-soft); }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 15.5px;
+    }
+
+    /* Prep workflow showcase */
+    .prep-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .spec-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-    .spec-box h3 {
-      font-size: 1.18rem;
-      color: var(--gold);
-      margin-bottom: 16px;
-      display: flex;
+      grid-template-columns: 330px 1fr;
+      gap: 44px;
       align-items: center;
-      gap: 10px;
     }
-    .spec-list {
-      list-style: none;
-      display: grid;
-      gap: 11px;
+    .phone-frame {
+      background: #111827;
+      padding: 10px;
+      border-radius: 34px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .spec-list li {
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      border-radius: 25px;
+    }
+    .step-list {
       display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 0.92rem;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(210, 173, 116, 0.12);
+      flex-direction: column;
+      gap: 16px;
     }
-    .spec-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .spec-k { color: var(--ink-muted); }
-    .spec-v { color: #fff6e8; font-weight: 600; text-align: right; }
+    .step-item {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-item h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .tip-bar {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-    /* Download Card */
-    .dl-card {
-      background: linear-gradient(135deg, #f6ead6 0%, #ead5b3 100%);
-      color: var(--ink-dark);
-      border-radius: 24px;
-      padding: 40px 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    /* Cloud trial & Official QQ group highlight */
+    .cloud-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 32px;
       align-items: center;
     }
-    .dl-badge {
-      display: inline-block;
+    .cloud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
       padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(185, 28, 28, 0.12);
-      color: var(--crimson);
-      font-size: 0.82rem;
+      border-radius: 99px;
+      font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 12px;
     }
-    .dl-card h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #26140c;
+    .cloud-card h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
-    .dl-card p {
-      font-size: 0.95rem;
-      color: #5b3f2b;
-      margin-bottom: 18px;
+    .cloud-card p {
+      margin: 0 0 18px;
+      color: var(--text-2);
+      font-size: 14.8px;
     }
-    .dl-steps {
+    .cloud-steps {
+      margin: 0;
+      padding: 0;
       list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: #462e1e;
-    }
-    .dl-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      align-items: stretch;
-    }
-    .dl-btn-main {
-      display: flex;
-      align-items: center;
-      justify-content: center;
       gap: 10px;
-      padding: 17px 24px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #b91c1c, #8c1414);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.35);
-      transition: transform 0.15s ease;
     }
-    .dl-btn-main:hover { transform: translateY(-2px); }
-    .dl-btn-sub {
+    .cloud-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.2px;
+      color: var(--text);
+    }
+    .cloud-steps b { color: var(--brand); }
+
+    .qq-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px 24px;
       text-align: center;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(43, 24, 16, 0.2);
-      color: #3d2416;
-      font-weight: 600;
-      font-size: 0.88rem;
-      background: rgba(255, 255, 255, 0.45);
     }
-    .dl-btn-sub:hover { background: rgba(255, 255, 255, 0.72); }
-    .dl-hash {
+    .qq-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      margin-bottom: 8px;
+    }
+    .qq-number {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #6b4e38;
-      text-align: center;
-      word-break: break-all;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+    .copy-btn {
+      width: 100%;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter .15s, transform .15s;
+    }
+    .copy-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .qq-sub {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-3);
     }
 
-    /* Community / QQ Group Card */
-    .community-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius-lg);
-      padding: 34px 28px;
-      text-align: center;
-      max-width: 760px;
+    /* Download card */
+    .dl-box {
+      max-width: 720px;
       margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
     }
-    .qq-pill {
-      display: inline-flex;
-      align-items: center;
+    .dl-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 10px;
+      margin: 14px 0 24px;
+    }
+    .dl-chip {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--bg-band);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .dl-foot {
       margin-top: 16px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      background: rgba(210, 173, 116, 0.1);
-      border: 1px dashed rgba(210, 173, 116, 0.45);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1rem;
+      font-size: 13px;
+      color: var(--text-3);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 44px;
-      margin-top: 32px;
-      text-align: center;
-      color: #8b7b69;
-      font-size: 0.86rem;
+      border-top: 1px solid var(--card-border);
+      padding: 34px 0;
+      background: var(--bg);
+      color: var(--text-3);
+      font-size: 13.5px;
     }
-    footer p + p { margin-top: 6px; font-size: 0.8rem; color: #6e6051; }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid, .spec-panel, .dl-card { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding-top: 36px; }
-      .nav-links a:not(.nav-cta) { display: none; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 99;
     }
-    @media (max-width: 560px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .dl-card { padding: 28px 22px; }
-      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .prep-grid { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 310px; margin: 0 auto; }
+      .cloud-card { grid-template-columns: 1fr; padding: 24px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 44px; }
+      .band { padding: 54px 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="assets/logo.png" alt="静夜象棋图标" />
+  <!-- Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.png" alt="静夜象棋">
         <span>静夜象棋</span>
-        <span class="brand-tag">v0.9.1</span>
+        <span class="ver-pill">v0.9.2</span>
       </a>
       <nav class="nav-links">
-        <a href="#features">核心特性</a>
-        <a href="#engine">引擎与开局库</a>
+        <a href="#features">核心定位</a>
+        <a href="#prep">定向备赛</a>
+        <a href="#cloud-trial">免费云算力</a>
         <a href="#download">安卓下载</a>
-        <a href="#community">官方交流群</a>
-        <a href="#download" class="nav-cta">下载 v0.9.1</a>
       </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" type="button" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
+        <a class="nav-dl" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.2/JingYeXiangQi-v0.9.2-Android.apk">
+          下载 v0.9.2
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            Android 离线独立版 · v0.9.1 正式发布
-          </div>
-          <h1>静夜象棋</h1>
-          <p class="hero-sub">
-            静夜独弈，落子无悔。专为中国象棋棋手与复盘爱好者打造的掌上分析工具——内置 2026-09-25 官方皮卡鱼引擎与「剑过无声」大型离线开局库，无广告、免联网，打开即可拆解每一局好棋。
-          </p>
-          <div class="hero-pills">
-            <span class="pill">⚡ 内置 2026-09-25 皮卡鱼</span>
-            <span class="pill">📚 剑过无声 58 万+ 离线库</span>
-            <span class="pill">🌿 完整多分支拆棋树</span>
-            <span class="pill">🔍 三站棋谱原生直搜</span>
-          </div>
-          <div class="hero-actions">
-            <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.1/JingYeXiangQi-v0.9.1-Android-Local.apk">
-              <span>⬇ 下载安卓离线版 v0.9.1</span>
-            </a>
-            <a class="btn-secondary" href="#community">
-              <span>💬 官方交流群</span>
-            </a>
-          </div>
-          <p class="hero-meta">
-            适用系统：Android 6.0 及以上（ARM64 机型） · 安装包 104.7 MB · 一体内置引擎、权重与开局库
-          </p>
-        </div>
-
-        <div class="phone-wrap">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <img src="assets/app-preview.jpg" alt="静夜象棋安卓离线版界面预览" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Highlights Strip -->
+  <!-- Hero Section -->
+  <section id="features" class="hero">
     <div class="container">
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-num">2026-09-25</div>
-          <div class="stat-label">内置官方皮卡鱼 + 50.7MB NNUE</div>
+      <img class="hero-logo" src="assets/logo.png" alt="静夜象棋图标">
+      <div>
+        <span class="hero-badge">纯粹拆棋 · 无连线功能 · 专业备赛工具</span>
+      </div>
+      <h1>静夜象棋</h1>
+      <p class="hero-tagline">专为专业棋手拆棋备赛而生</p>
+      <p class="hero-desc">
+        直连东萍象棋网、棋者象棋与象棋谱全量棋谱库，按棋手与赛事一键检索、原生载入拆解，帮助棋手针对对手进行高效定向准备与多分支复盘。
+      </p>
+      <p class="hero-note">
+        自带皮卡鱼引擎与剑过无声开局库，离线即可随时拆棋；进官方 QQ 群还可免费领取云算力体验。
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.2/JingYeXiangQi-v0.9.2-Android.apk">
+          ↓ 下载安卓版 v0.9.2
+        </a>
+        <a class="btn-secondary" href="#cloud-trial">
+          进官方群免费领云算力
+        </a>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon icon-red">搜</div>
+          <h3>全量棋谱 · 定向备赛</h3>
+          <p>直接对接东萍象棋网、棋者象棋与象棋谱海量对局，输入对手姓名秒查历史战绩与常用布局，点击对局直接进入原生棋盘拆解。</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num">19 项</div>
-          <div class="stat-label">完整官方 UCI 引擎参数可调</div>
+        <div class="feat-card">
+          <div class="feat-icon icon-amber">静</div>
+          <h3>无连线 · 纯粹拆棋</h3>
+          <p>专注赛前针对性备赛与赛后深度复盘，完全不包含任何自动连线功能，还原安静、克制、专业的掌上研究环境。</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num">587,308</div>
-          <div class="stat-label">剑过无声离线开局库局面</div>
+        <div class="feat-card">
+          <div class="feat-icon icon-red">树</div>
+          <h3>完整多分支树形复盘</h3>
+          <p>拆棋时保留全部变招分支树，随时回溯对比每一路变化；支持直觉式自由摆子编辑局面，以及标准棋谱一键复制与粘贴。</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num">216+ 套</div>
-          <div class="stat-label">精修棋盘 / 棋子 / 茶案皮肤</div>
+        <div class="feat-card">
+          <div class="feat-icon icon-blue">云</div>
+          <h3>进群免费领云算力</h3>
+          <p>注册账号即可获取固定 6 位 UID，加入官方 QQ 群 1073738233 发送 UID 即可免费领取 1 个月 2 核云算力体验，随用随连。</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Features -->
-    <section id="features">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">CORE FEATURES</div>
-          <h2 class="sec-title">为深度拆棋与复盘而生</h2>
-          <p class="sec-desc">
-            剔除一切冗余干扰，启动直达全幅分析棋盘，将桌面级拆棋体验完整浓缩进手机掌心。
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feat-card">
-            <div class="feat-icon">鱼</div>
-            <h3>离线满血皮卡鱼 · 全部参数可控</h3>
-            <p>
-              完整内嵌 2026-09-25 官方 ARM64 皮卡鱼与原配 50.7MB NNUE 权重，无需任何外部配置或联网。默认 1 线程 / 128MB Hash / 中国规则 / Elo 打分，全部 19 项 UCI 参数均可随时调节并即时生效。
-            </p>
-          </article>
-
-          <article class="feat-card">
-            <div class="feat-icon">库</div>
-            <h3>内置「剑过无声」离线开局库</h3>
-            <p>
-              安装包自带 58 万+ 局面大型开局库，支持水平镜像与先后手翻转匹配，离线毫秒级出招参考；若本地库未命中，还支持在联网状态下自动回退查询 ChessDB 云库。
-            </p>
-          </article>
-
-          <article class="feat-card">
-            <div class="feat-icon">支</div>
-            <h3>无损多分支棋谱树 · 智能导谱</h3>
-            <p>
-              任意步数换招均完整保留原有拆解分支，支持主线/子分支层级切换、升降序、删除、单步注释与全树总览。支持单分支一键复制，并可自动兼容并过滤主流象棋软件导出的水印文字。
-            </p>
-          </article>
-
-          <article class="feat-card">
-            <div class="feat-icon">谱</div>
-            <h3>三站棋谱原生直搜 · 一键拆解</h3>
-            <p>
-              手机端直连棋者象棋、象棋谱、东萍象棋，支持按棋手、赛事、关键词或粘贴链接全量检索，并提供简洁的账号登录管理。点选任意对局即可原生打开进分析棋盘。
-            </p>
-          </article>
-
-          <article class="feat-card">
-            <div class="feat-icon">变</div>
-            <h3>实战分析工具箱 · 变招与人机</h3>
-            <p>
-              内置蓝绿双色半透明思考箭头（蓝=主变最佳、绿=对手应对）、引擎执红/执黑定时对弈、闪电立即出招、原生排除法「变招」、直观摆子局面编辑器与一键翻转棋盘。
-            </p>
-          </article>
-
-          <article class="feat-card">
-            <div class="feat-icon">韵</div>
-            <h3>极简全幅界面 · 百套国风皮肤</h3>
-            <p>
-              内置 63 套无白边精修棋盘（默认护眼低饱和度）、153 套精选棋子（默认颜体黑白）、7 套国风茶案背景，支持棋盘/棋子尺寸独立微调及顶底栏自定义色值（默认宣纸）。
-            </p>
-          </article>
-        </div>
+  <!-- Tournament Prep Showcase -->
+  <section id="prep" class="band band-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>赛前定向准备，一套工具全部搞定</h2>
+        <p>把查谱、拆分支、摆局面、存心得整合在同一块干净的棋盘里，无需在多个网页和软件间来回切换。</p>
       </div>
-    </section>
 
-    <!-- Engine & Book Specs -->
-    <section id="engine">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">ENGINE &amp; BOOK</div>
-          <h2 class="sec-title">开箱即用的专业默认配置</h2>
-          <p class="sec-desc">
-            兼顾日常续航不发热与专业赛事判规精度，所有参数均可在「设置 → 本地皮卡鱼引擎参数」自由定制。
-          </p>
+      <div class="prep-grid">
+        <div class="phone-frame">
+          <img src="assets/app-preview.jpg" alt="静夜象棋拆棋界面预览">
         </div>
 
-        <div class="spec-panel">
-          <div class="spec-box">
-            <h3>⚙ 本地引擎默认参数</h3>
-            <ul class="spec-list">
-              <li><span class="spec-k">引擎内核</span><span class="spec-v">Pikafish 2026-09-25 (ARM64)</span></li>
-              <li><span class="spec-k">神经网络权重</span><span class="spec-v">官方原配 50.7MB NNUE</span></li>
-              <li><span class="spec-k">默认线程数 (Threads)</span><span class="spec-v">1 线程（可调至手机全核）</span></li>
-              <li><span class="spec-k">置换表缓存 (Hash)</span><span class="spec-v">128 MB（支持 16M ~ 1G）</span></li>
-              <li><span class="spec-k">循环棋规 (Repetition Rule)</span><span class="spec-v">ChineseRule（中国规则）</span></li>
-              <li><span class="spec-k">打分模式 (ScoreType)</span><span class="spec-v">Elo（支持切兵值归一化 / Raw）</span></li>
-              <li><span class="spec-k">多路候选 (MultiPV)</span><span class="spec-v">默认 3 路（支持 1 ~ 8 路）</span></li>
-            </ul>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h3>直搜对手全量实战棋谱</h3>
+              <p>在「在线棋谱」中按棋手名、赛事名或关键词检索东萍象棋网、棋者象棋与象棋谱全量实战，无需手动下载文件，点击对局原生打开即拆。</p>
+              <div class="tip-bar">
+                使用提示：搜索全量棋谱前，请先在搜谱页登录「棋者象棋」与「东萍象棋网」两个账号；东萍支持「无号一键注册」并完整给出账号与密码。
+              </div>
+            </div>
           </div>
 
-          <div class="spec-box">
-            <h3>📖 完整可调 UCI 能力一览</h3>
-            <ul class="spec-list">
-              <li><span class="spec-k">7 种循环棋规</span><span class="spec-v">中规 / 亚规 / 天天 / 弈天 / 允许长捉等</span></li>
-              <li><span class="spec-k">5 种和棋判胜</span><span class="spec-v">正常判和 / 和棋判红胜或黑胜</span></li>
-              <li><span class="spec-k">自然限招控制</span><span class="spec-v">Sixty Move Rule &amp; Rule60MaxPly</span></li>
-              <li><span class="spec-k">判杀检查深度</span><span class="spec-v">Mate Threat Depth (0 ~ 10)</span></li>
-              <li><span class="spec-k">棋力限力陪练</span><span class="spec-v">Skill Level (0~20) &amp; UCI_Elo</span></li>
-              <li><span class="spec-k">执红/执黑计时</span><span class="spec-v">300ms ~ 10s 自由设定每步时间</span></li>
-              <li><span class="spec-k">离线开局库</span><span class="spec-v">内置剑过无声库 + 可选 ChessDB</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download">
-      <div class="container">
-        <div class="dl-card">
-          <div>
-            <span class="dl-badge">最新版本 · v0.9.1 离线独立版</span>
-            <h2>下载「静夜象棋」安卓版</h2>
-            <p>
-              单包集成 2026-09-25 官方皮卡鱼、原配 NNUE 权重与剑过无声开局库，下载安装即可离线使用。
-            </p>
-            <ul class="dl-steps">
-              <li><strong>1.</strong> 点击右侧按钮下载 APK 安装包，在安卓手机上允许安装并完成安装。</li>
-              <li><strong>2.</strong> 首次打开会自动解压内置权重与开局库（仅首次需要约 2~4 秒）。</li>
-              <li><strong>3.</strong> 进入棋盘即可开启实时分析、查库、摆子与三站搜谱；左上角菜单可随时调整线程与棋规。</li>
-            </ul>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h3>完整分支树拆解，不错过每一路飞刀</h3>
+              <p>返回任意一步试走新变招时，原有研究分支完整保留不覆盖；配合一键「变招」与逐步注释，轻松梳理针对性布局飞刀与中残局得失。</p>
+            </div>
           </div>
 
-          <div class="dl-actions">
-            <a class="dl-btn-main" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.1/JingYeXiangQi-v0.9.1-Android-Local.apk">
-              <span>⬇ 立即下载 APK（104.7 MB）</span>
-            </a>
-            <a class="dl-btn-sub" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/tag/v0.9.1" target="_blank" rel="noopener">
-              查看发布页与历史版本说明 ↗
-            </a>
-            <div class="dl-hash">
-              版本：v0.9.1 (arm64-v8a) · MD5：bcce1a1af9366b8316b8a04571e11408
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h3>自由摆子与多主题护眼体验</h3>
+              <p>重构直觉化摆子编辑器（点棋盘外即删、点空位即放、点棋子即移）；支持棋盘、棋子、顶栏配色与缩放比例独立调节，久拆不累眼。</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Official Community / QQ Group -->
-    <section id="community">
-      <div class="container">
-        <div class="community-card">
-          <div class="sec-kicker">COMMUNITY</div>
-          <h2 class="sec-title" style="margin-bottom: 10px;">静夜象棋 · 官方交流与反馈群</h2>
-          <p class="sec-desc">
-            欢迎各位棋友交流拆棋心得、开局库使用技巧、皮肤搭配与新版本功能建议。
+  <!-- Free Cloud Compute Trial + Official QQ Group -->
+  <section id="cloud-trial" class="band">
+    <div class="container">
+      <div class="cloud-card">
+        <div>
+          <span class="cloud-tag">官方交流群专属福利</span>
+          <h3>进官方 QQ 群，免费领 1 个月 2 核云算力</h3>
+          <p>
+            除了本机离线随手拆棋，静夜象棋还为棋手提供独立云端算力体验。单账号独享算力通道、后台智能休眠省电，切回 App 点分析秒级重连。
           </p>
-          <!-- QQ_GROUP_SLOT -->
-          <div class="qq-pill">
-            <span>🏮 官方 QQ 交流群筹备中 · 群号即将公布，敬请期待</span>
-          </div>
+          <ul class="cloud-steps">
+            <li><span><b>第一步：</b></span><span>下载安装静夜象棋安卓版，在「设置 → 账号与云算力」中注册账号，获得您的固定 <b>6 位 UID</b>。</span></li>
+            <li><span><b>第二步：</b></span><span>加入官方 QQ 群 <b>1073738233</b>，将您的 6 位 UID 发送给群管理员。</span></li>
+            <li><span><b>第三步：</b></span><span>开通后在 App 账号页点「刷新权限」，即刻生效 <b>1 个月 2 核云算力</b>，可查看精确到期时间。</span></li>
+          </ul>
+        </div>
+
+        <!-- QQ_GROUP_SLOT -->
+        <div class="qq-panel">
+          <div class="qq-label">静夜象棋官方 QQ 交流群</div>
+          <div class="qq-number" id="qqNum">1073738233</div>
+          <button class="copy-btn" type="button" onclick="copyQQ()">一键复制群号 1073738233</button>
+          <div class="qq-sub">棋友拆棋交流 · 问题反馈 · 进群发 6 位 UID 免费领云算力</div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section id="download" class="band band-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>下载静夜象棋</h2>
+        <p>当前提供 Android 版本，打开即进拆棋界面，无广告干扰。</p>
+      </div>
+
+      <div class="dl-box">
+        <h3 style="margin:0;font-size:22px;font-weight:900;">静夜象棋 Android 版 · v0.9.2</h3>
+        <div class="dl-meta">
+          <span class="dl-chip">Android 6.0+ (ARM64)</span>
+          <span class="dl-chip">约 105 MB</span>
+          <span class="dl-chip">内置皮卡鱼与剑过无声库</span>
+          <span class="dl-chip">支持账号登录与云算力</span>
+        </div>
+        <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.2/JingYeXiangQi-v0.9.2-Android.apk">
+          ↓ 立即下载安装包 (APK)
+        </a>
+        <div class="dl-foot">
+          直链高速下载 · 若系统提示未知来源安装，允许安装即可使用。
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <div class="container">
-      <p>© 2026 静夜象棋 · 专注纯粹的中国象棋复盘与局势分析</p>
-      <p>当前公开版本：静夜象棋 Android 离线独立版 v0.9.1</p>
+    <div class="container foot-inner">
+      <div>© 2026 静夜象棋 · 专为专业棋手拆棋备赛而生 · 无连线功能</div>
+      <div>官方 QQ 群：1073738233</div>
     </div>
   </footer>
 
+  <div class="toast" id="toast">已复制官方 QQ 群号：1073738233</div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      function syncIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        btn.textContent = isDark ? '☀' : '☾';
+      }
+      syncIcon();
+      btn.addEventListener('click', function () {
+        var nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
+        try { localStorage.setItem('jy.theme', nextDark ? 'dark' : 'light'); } catch (_) {}
+        syncIcon();
+      });
+    }());
+
+    function copyQQ() {
+      var num = '1073738233';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = num;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast();
+      }
+    }
+
+    function showToast() {
+      var el = document.getElementById('toast');
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    }
+  </script>
 </body>
 </html>
