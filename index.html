@@ -481,32 +481,35 @@
       color: var(--text-3);
     }
 
-    /* Windows Task Manager Gray Real-Time Monitor Window */
+    /* Windows 11 Task Manager Real-Time 96-Core Tile Heatmap Window */
     .tm-window {
-      background: #f0f0f0;
-      border: 1px solid #c8c8c8;
-      border-radius: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
-      color: #1a1a1a;
+      color: #191919;
       text-align: left;
+      font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
     }
     html.dark .tm-window {
       background: #202020;
       border-color: #3a3a3a;
-      color: #f3f3f3;
+      color: #f2f2f2;
     }
     .tm-titlebar {
-      background: #e5e5e5;
-      border-bottom: 1px solid #cfcfcf;
-      padding: 11px 18px;
+      background: #efefef;
+      border-bottom: 1px solid #d8d8d8;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
     }
     html.dark .tm-titlebar {
       background: #292929;
@@ -515,19 +518,7 @@
     .tm-title-left {
       display: flex;
       align-items: center;
-      gap: 9px;
-    }
-    .tm-win-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      background: #117dbb;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
+      gap: 10px;
     }
     .tm-live-pill {
       display: inline-flex;
@@ -536,227 +527,169 @@
       padding: 3px 10px;
       border-radius: 99px;
       font-size: 12px;
-      font-weight: 700;
-      background: #e6f4ea;
-      color: #107c10;
+      font-weight: 600;
+      background: #e6f6ea;
+      color: #0f7b0f;
+    }
+    .tm-live-pill.off {
+      background: #fde7e9;
+      color: #c42b1c;
     }
     html.dark .tm-live-pill {
-      background: rgba(52, 211, 153, 0.16);
-      color: #6ee7b7;
+      background: #163320;
+      color: #6ccb5f;
+    }
+    html.dark .tm-live-pill.off {
+      background: #3d1c1e;
+      color: #ff99a4;
     }
     .tm-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: currentColor;
     }
-    .tm-body {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-    }
-    .tm-sidebar {
-      background: #ececec;
-      border-right: 1px solid #d4d4d4;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    html.dark .tm-sidebar {
-      background: #1b1b1b;
-      border-right-color: #343434;
-    }
-    .tm-nav-card {
-      background: #f7f7f7;
-      border: 1px solid #d8d8d8;
-      border-radius: 7px;
-      padding: 11px 12px;
-    }
-    .tm-nav-card.active {
-      background: #e1effa;
-      border-color: #117dbb;
-    }
-    html.dark .tm-nav-card {
-      background: #252525;
-      border-color: #363636;
-    }
-    html.dark .tm-nav-card.active {
-      background: #293845;
-      border-color: #4cc2ff;
-    }
-    .tm-nav-title {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-    .tm-nav-sub {
+    .tm-full-link {
       font-size: 12px;
-      color: #5c5c5c;
-      margin-top: 2px;
+      color: #555;
+      border: 1px solid #cfcfcf;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 4px 10px;
     }
-    html.dark .tm-nav-sub { color: #b5b5b5; }
-    .tm-main {
-      background: #f6f6f6;
-      padding: 20px 22px;
+    html.dark .tm-full-link {
+      color: #d6d6d6;
+      border-color: #464646;
+      background: #242424;
     }
-    html.dark .tm-main { background: #232323; }
-    .tm-header-row {
+    .tm-full-link:hover { border-color: #00a8be; color: #0092a6; }
+    .tm-content {
+      padding: 18px 22px 20px;
+    }
+    .tm-cpu-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
-    .tm-header-row h3 {
+    .tm-cpu-head h3 {
       margin: 0;
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
     }
     .tm-cpu-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #555;
+      font-size: 16px;
+      font-weight: 500;
     }
-    html.dark .tm-cpu-name { color: #bdbdbd; }
-    .tm-inline-grid {
+    .tm-sub-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #5f5f5f;
+      margin-bottom: 10px;
+    }
+    html.dark .tm-sub-row { color: #aaaaaa; }
+
+    /* Exact Windows 11 96-Core 11-column Heatmap Grid (8x11 + 8 = 96 tiles) */
+    .tm-tile-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(11, minmax(0, 1fr));
       gap: 3px;
+      padding: 3px;
+      border: 1px solid #59d2e2;
       background: #ffffff;
-      border: 1px solid #8bc3e8;
-      padding: 5px;
-      margin-bottom: 14px;
     }
-    html.dark .tm-inline-grid {
-      background: #1a1a1a;
-      border-color: #3c6985;
+    html.dark .tm-tile-grid {
+      border-color: #3ab7c8;
+      background: #1b1b1b;
     }
-    .tm-inline-cell {
-      position: relative;
-      height: 36px;
-      border: 1px solid #dcebf5;
-      background: #fff;
-      overflow: hidden;
-    }
-    html.dark .tm-inline-cell {
-      border-color: #2f3b44;
-      background: #1f1f1f;
-    }
-    .tm-inline-cell canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .tm-inline-cell span {
-      position: absolute;
-      right: 2px;
-      bottom: 0;
-      font-size: 9px;
-      font-family: ui-monospace, Consolas, monospace;
-      color: #555;
-      pointer-events: none;
-    }
-    html.dark .tm-inline-cell span { color: #aaa; }
-    .tm-launch-panel {
+    .tm-tile {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid #5e5e5e;
       background: #ffffff;
-      border: 1px solid #8bc3e8;
-      border-radius: 6px;
-      padding: 22px 20px;
-      margin-bottom: 14px;
-      background-image:
-        linear-gradient(to right, rgba(17, 125, 187, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 125, 187, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
+      color: #191919;
+      user-select: none;
+      transition: background-color .22s ease, border-color .22s ease;
     }
-    html.dark .tm-launch-panel {
-      background-color: #1b1b1b;
-      border-color: #3c6985;
-      background-image:
-        linear-gradient(to right, rgba(76, 194, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(76, 194, 255, 0.08) 1px, transparent 1px);
+    html.dark .tm-tile {
+      border-color: #6a6a6a;
+      background: #262626;
+      color: #e8e8e8;
     }
-    .tm-launch-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      margin: 0 0 8px;
+    .tm-bottom {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
     }
-    .tm-launch-desc {
-      margin: 0 0 16px;
-      font-size: 13.8px;
-      color: #4a4a4a;
-      line-height: 1.65;
+    .tm-left-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    html.dark .tm-launch-desc { color: #c4c4c4; }
-    .tm-actions {
+    .tm-metric-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 24px;
     }
-    .tm-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #117dbb;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-size: 14.5px;
-      font-weight: 700;
-      border: 0;
-      cursor: pointer;
-      transition: filter .15s, transform .15s;
+    .tm-metric-item .k {
+      font-size: 12px;
+      color: #5f5f5f;
+      line-height: 1.3;
     }
-    .tm-btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .tm-btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #e8e8e8;
-      color: #1a1a1a;
-      border: 1px solid #c6c6c6;
-      padding: 9px 15px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    html.dark .tm-btn-ghost {
-      background: #2f2f2f;
-      color: #f3f3f3;
-      border-color: #4a4a4a;
-    }
-    .tm-btn-ghost:hover { border-color: #117dbb; color: #117dbb; }
-    .tm-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .tm-metric {
-      background: #ececec;
-      border: 1px solid #d6d6d6;
-      border-radius: 6px;
-      padding: 10px 12px;
-    }
-    html.dark .tm-metric {
-      background: #2a2a2a;
-      border-color: #3a3a3a;
-    }
-    .tm-metric-k {
-      font-size: 11.5px;
-      color: #666;
-    }
-    html.dark .tm-metric-k { color: #a8a8a8; }
-    .tm-metric-v {
-      font-size: 17px;
-      font-weight: 800;
+    html.dark .tm-metric-item .k { color: #aaaaaa; }
+    .tm-metric-item .v {
+      font-size: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
       margin-top: 2px;
+    }
+    .tm-specs {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      row-gap: 4px;
+      column-gap: 12px;
+      font-size: 13px;
+    }
+    .tm-specs .sk { color: #5f5f5f; }
+    html.dark .tm-specs .sk { color: #aaaaaa; }
+    .tm-specs .sv { font-variant-numeric: tabular-nums; }
+    .tm-cloud-bar {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #efefef;
+      border: 1px solid #d8d8d8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #555555;
+    }
+    html.dark .tm-cloud-bar {
+      background: #282828;
+      border-color: #3a3a3a;
+      color: #b8b8b8;
+    }
+    .tm-cloud-bar strong {
+      color: #191919;
       font-variant-numeric: tabular-nums;
     }
-    .tm-metric-v.accent { color: #117dbb; }
-    html.dark .tm-metric-v.accent { color: #4cc2ff; }
-    .tm-metric-v.green { color: #107c10; }
-    html.dark .tm-metric-v.green { color: #5ad469; }
+    html.dark .tm-cloud-bar strong { color: #f2f2f2; }
 
     /* Download card */
     .dl-box {
@@ -830,17 +763,18 @@
       .prep-grid { grid-template-columns: 1fr; }
       .phone-frame { max-width: 310px; margin: 0 auto; }
       .cloud-card { grid-template-columns: 1fr; padding: 24px; }
-      .tm-body { grid-template-columns: 1fr; }
-      .tm-sidebar { border-right: 0; border-bottom: 1px solid #d4d4d4; flex-direction: row; overflow-x: auto; }
-      .tm-inline-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-      .tm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tm-tile-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .tm-bottom { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .feat-grid { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 44px; }
       .band { padding: 54px 0; }
-      .tm-inline-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .tm-content { padding: 14px; }
+      .tm-tile-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .tm-tile { height: 34px; font-size: 11px; }
+      .tm-metric-item .v { font-size: 20px; }
     }
   </style>
 </head>
@@ -968,83 +902,70 @@
     </div>
   </section>
 
-  <!-- Real-Time 96-Core Windows Task Manager Monitor -->
+  <!-- Real-Time 96-Core Windows 11 Task Manager Monitor -->
   <section id="live-monitor" class="band">
     <div class="container">
       <div class="section-head">
         <h2>96 核真实物理算力 · 实时任务管理器</h2>
-        <p>算力公开透明、拒绝虚标 K 值。直采 Windows 物理主机内核全部 96 个逻辑处理器占用与引擎实时汇总节点速度。</p>
+        <p>算力公开透明、拒绝虚标 K 值。直采 Windows 物理主机内核全部 96 个逻辑处理器实时使用率与系统状态，每 2 秒自动同步。</p>
       </div>
 
       <div class="tm-window">
         <div class="tm-titlebar">
           <div class="tm-title-left">
-            <span class="tm-win-icon">性能</span>
-            <span>任务管理器 · 静夜象棋 96 核物理算力主机</span>
+            <span>任务管理器 · 性能</span>
+            <span class="tm-live-pill" id="tmLivePill">
+              <span class="tm-dot"></span>
+              <span id="tmLiveLabel">正在连接算力主机...</span>
+            </span>
           </div>
-          <span class="tm-live-pill" id="tmLivePill">
-            <span class="tm-dot"></span>
-            <span id="tmLiveLabel">Windows 内核实时直采 · 每 2 秒刷新</span>
-          </span>
+          <a class="tm-full-link" href="https://49.233.217.39/monitor" target="_blank" rel="noopener">独立全屏查看 →</a>
         </div>
 
-        <div class="tm-body">
-          <div class="tm-sidebar">
-            <div class="tm-nav-card active">
-              <div class="tm-nav-title">CPU (96 逻辑处理器)</div>
-              <div class="tm-nav-sub" id="tmSideCpu">AMD EPYC · 88 核云算力池</div>
+        <div class="tm-content">
+          <div class="tm-cpu-head">
+            <h3>CPU</h3>
+            <span class="tm-cpu-name" id="tmCpuModel">AMD Eng Sample: 100-000000894-04</span>
+          </div>
+          <div class="tm-sub-row">
+            <span>逻辑处理器</span>
+            <span id="tmSyncText">Windows 内核实时直采</span>
+          </div>
+
+          <div class="tm-tile-grid" id="tmTileGrid"></div>
+
+          <div class="tm-bottom">
+            <div class="tm-left-metrics">
+              <div class="tm-metric-row">
+                <div class="tm-metric-item"><div class="k">利用率</div><div class="v" id="tmUtil">0%</div></div>
+                <div class="tm-metric-item"><div class="k">速度</div><div class="v" id="tmClock">2.15 GHz</div></div>
+              </div>
+              <div class="tm-metric-row">
+                <div class="tm-metric-item"><div class="k">进程</div><div class="v" id="tmProc">--</div></div>
+                <div class="tm-metric-item"><div class="k">线程</div><div class="v" id="tmThread">--</div></div>
+                <div class="tm-metric-item"><div class="k">句柄</div><div class="v" id="tmHandle">--</div></div>
+              </div>
+              <div class="tm-metric-row">
+                <div class="tm-metric-item"><div class="k">正常运行时间</div><div class="v" id="tmUptime">0:00:00:00</div></div>
+              </div>
             </div>
-            <div class="tm-nav-card">
-              <div class="tm-nav-title">物理内存</div>
-              <div class="tm-nav-sub" id="tmSideRam">64 GB DDR4 ECC</div>
-            </div>
-            <div class="tm-nav-card">
-              <div class="tm-nav-title">真实云算力汇总</div>
-              <div class="tm-nav-sub" id="tmSideNps">与 CPU 核心波浪实时同步</div>
+
+            <div class="tm-specs">
+              <div class="sk">基准速度:</div><div class="sv" id="tmSpBase">2.15 GHz</div>
+              <div class="sk">插槽:</div><div class="sv">1</div>
+              <div class="sk">内核:</div><div class="sv" id="tmSpCores">96</div>
+              <div class="sk">逻辑处理器:</div><div class="sv" id="tmSpLogical">96</div>
+              <div class="sk">虚拟化:</div><div class="sv">已启用</div>
+              <div class="sk">L1 缓存:</div><div class="sv">6.0 MB</div>
+              <div class="sk">L2 缓存:</div><div class="sv">96.0 MB</div>
+              <div class="sk">L3 缓存:</div><div class="sv">384 MB</div>
             </div>
           </div>
 
-          <div class="tm-main">
-            <div class="tm-header-row">
-              <h3>CPU 性能监控</h3>
-              <span class="tm-cpu-name" id="tmCpuModel">AMD EPYC 96-Core 物理算力服务器 · 3 NUMA 硬件域</span>
-            </div>
-
-            <!-- Inline 96-core live canvas (auto-enabled when HTTPS telemetry endpoint is active) -->
-            <div id="tmInlineGrid" class="tm-inline-grid" style="display:none"></div>
-
-            <!-- Authentic Windows Task Manager launch panel (always works across PC/Mobile/WeChat/QQ) -->
-            <div id="tmLaunchPanel" class="tm-launch-panel">
-              <p class="tm-launch-title">查看全部 96 个逻辑核心实时波浪图与真实 K 值</p>
-              <p class="tm-launch-desc">
-                采用与 Windows 任务管理器同源的底层内核采样，实时展示 CPU 0 ~ CPU 95 每个逻辑核心的真实负载波动、动态物理核心切片分配与当前活跃云引擎汇总 K 值——算力高低一目了然，绝无虚假 K 值。
-              </p>
-              <div class="tm-actions">
-                <a class="tm-btn-primary" href="http://49.233.217.39:9878/monitor" target="_blank" rel="noopener">
-                  打开 96 核实时任务管理器大屏 →
-                </a>
-                <button class="tm-btn-ghost" type="button" onclick="copyMonitorURL()">复制监控大屏链接</button>
-              </div>
-            </div>
-
-            <div class="tm-metrics">
-              <div class="tm-metric">
-                <div class="tm-metric-k">物理核心规格</div>
-                <div class="tm-metric-v accent" id="tmKpiCores">96 逻辑处理器</div>
-              </div>
-              <div class="tm-metric">
-                <div class="tm-metric-k">实时总利用率 / 实时 K 值</div>
-                <div class="tm-metric-v green" id="tmKpiLive">实时同步中</div>
-              </div>
-              <div class="tm-metric">
-                <div class="tm-metric-k">云算力独享核心池</div>
-                <div class="tm-metric-v" id="tmKpiPool">88 核独享切片</div>
-              </div>
-              <div class="tm-metric">
-                <div class="tm-metric-k">核心隔离策略</div>
-                <div class="tm-metric-v" id="tmKpiNuma">NUMA 硬件防争抢</div>
-              </div>
-            </div>
+          <div class="tm-cloud-bar">
+            <span>真实云算力汇总：<strong id="tmNps">0 K/s</strong></span>
+            <span>活跃分配物理核：<strong id="tmActiveCores">0 / 88 核</strong>（正在分析 <strong id="tmAnalyzers">0</strong> 路）</span>
+            <span>物理内存：<strong id="tmRam">-- / 63.7 GB</strong></span>
           </div>
         </div>
       </div>
@@ -1128,15 +1049,12 @@
         document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
         try { localStorage.setItem('jy.theme', nextDark ? 'dark' : 'light'); } catch (_) {}
         syncIcon();
+        if (window._tmRerender) window._tmRerender();
       });
     }());
 
     function copyQQ() {
       copyTextWithToast('1073738233', '已复制官方 QQ 群号：1073738233');
-    }
-
-    function copyMonitorURL() {
-      copyTextWithToast('http://49.233.217.39:9878/monitor', '已复制 96 核实时任务管理器链接');
     }
 
     function copyTextWithToast(text, msg) {
@@ -1164,58 +1082,52 @@
       window._toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
     }
 
-    // Auto-probe optional HTTPS telemetry mirror (port 21000) so if IP-HTTPS is enabled later,
-    // the 96-core live Windows Task Manager waveform renders directly inline inside GitHub Pages!
-    (function probeInlineTelemetry() {
-      var httpsEndpoint = 'https://49.233.217.39:21000/api/public/telemetry';
-      var gridEl = document.getElementById('tmInlineGrid');
-      var launchEl = document.getElementById('tmLaunchPanel');
-      if (!gridEl || !launchEl) return;
-      var canvases = [], labels = [];
+    // Live Windows 11 96-Core Task Manager Heatmap Tiles directly embedded over HTTPS
+    (function initLiveTaskManager() {
+      var endpoint = 'https://49.233.217.39/api/public/telemetry';
+      var gridEl = document.getElementById('tmTileGrid');
+      if (!gridEl) return;
+      var tiles = [];
+      var lastData = null;
 
-      function ensureCells(n) {
-        if (canvases.length === n) return;
+      function ensureTiles(n) {
+        if (tiles.length === n) return;
         gridEl.innerHTML = '';
-        canvases = []; labels = [];
+        tiles = [];
         for (var i = 0; i < n; i++) {
-          var cell = document.createElement('div');
-          cell.className = 'tm-inline-cell';
-          var cv = document.createElement('canvas');
-          cv.width = 76; cv.height = 36;
-          var sp = document.createElement('span');
-          sp.textContent = '0%';
-          cell.appendChild(cv); cell.appendChild(sp);
-          gridEl.appendChild(cell);
-          canvases.push(cv); labels.push(sp);
+          var el = document.createElement('div');
+          el.className = 'tm-tile';
+          el.textContent = '0%';
+          el.title = 'CPU ' + i;
+          gridEl.appendChild(el);
+          tiles.push(el);
         }
       }
 
-      function drawCell(cv, hist, coreIdx) {
-        var w = cv.width, h = cv.height, ctx = cv.getContext('2d');
-        ctx.clearRect(0, 0, w, h);
+      function styleTile(el, pct) {
+        var v = Math.max(0, Math.min(100, Math.round(pct || 0)));
+        el.textContent = v + '%';
         var dark = document.documentElement.classList.contains('dark');
-        ctx.strokeStyle = dark ? '#2f3b44' : '#e3eff7';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-        ctx.stroke();
-        if (!hist || !hist.length) return;
-        var slots = 30, dx = w / (slots - 1), start = Math.max(0, slots - hist.length);
-        ctx.beginPath();
-        for (var s = 0; s < hist.length; s++) {
-          var v = (hist[s] && coreIdx < hist[s].length) ? hist[s][coreIdx] : 0;
-          var x = (start + s) * dx;
-          var y = h - (Math.max(0, Math.min(100, v)) / 100) * (h - 2) - 1;
-          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        if (v === 0) {
+          el.style.backgroundColor = dark ? '#262626' : '#ffffff';
+          el.style.borderColor = dark ? '#6a6a6a' : '#5e5e5e';
+          el.style.color = dark ? '#e8e8e8' : '#191919';
+          return;
         }
-        ctx.strokeStyle = dark ? '#4cc2ff' : '#117dbb';
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-        ctx.lineTo((start + hist.length - 1) * dx, h);
-        ctx.lineTo(start * dx, h);
-        ctx.closePath();
-        ctx.fillStyle = dark ? 'rgba(76,194,255,0.18)' : 'rgba(17,125,187,0.16)';
-        ctx.fill();
+        var alpha = dark ? (0.14 + (v / 100) * 0.78) : Math.min(1, 0.10 + (v / 100) * 0.90);
+        el.style.backgroundColor = 'rgba(0, 199, 217, ' + alpha.toFixed(3) + ')';
+        el.style.borderColor = dark ? '#3ab7c8' : '#59d2e2';
+        el.style.color = dark ? (v >= 55 ? '#061518' : '#f2f2f2') : '#111111';
+      }
+
+      function fmtUptime(sec) {
+        if (!sec || sec < 0) return '0:00:00:00';
+        var d = Math.floor(sec / 86400);
+        var h = Math.floor((sec % 86400) / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = sec % 60;
+        function p(x) { return x < 10 ? '0' + x : String(x); }
+        return d + ':' + p(h) + ':' + p(m) + ':' + p(s);
       }
 
       function fmtNps(n) {
@@ -1224,48 +1136,63 @@
         return Math.round(n / 1000).toLocaleString() + ' K/s';
       }
 
-      function renderInline(d) {
-        if (!d || !d.online) return;
-        var n = d.logicalCores || (d.perCorePct ? d.perCorePct.length : 96);
-        ensureCells(n);
-        gridEl.style.display = 'grid';
-        launchEl.style.padding = '12px 16px';
-        var hist = d.coreHistory || [], cur = d.perCorePct || [];
-        for (var c = 0; c < n; c++) {
-          labels[c].textContent = (c < cur.length ? cur[c] : 0) + '%';
-          drawCell(canvases[c], hist, c);
+      function render(d) {
+        lastData = d;
+        var pill = document.getElementById('tmLivePill');
+        var lbl = document.getElementById('tmLiveLabel');
+        if (!d || !d.online) {
+          pill.classList.add('off');
+          lbl.textContent = '算力主机离线';
+          return;
         }
-        document.getElementById('tmLiveLabel').textContent = '实时直连同步 · ' + d.totalPct.toFixed(1) + '%';
-        document.getElementById('tmSideCpu').textContent = d.totalPct.toFixed(1) + '% · ' + n + ' 核';
-        document.getElementById('tmSideRam').textContent = (d.ramUsedMb / 1024).toFixed(1) + ' / ' + (d.ramTotalMb / 1024).toFixed(1) + ' GB';
-        document.getElementById('tmSideNps').textContent = fmtNps(d.liveNps) + ' · ' + (d.activeCores || 0) + '核活跃';
-        document.getElementById('tmKpiLive').textContent = d.totalPct.toFixed(1) + '% · ' + fmtNps(d.liveNps);
-        document.getElementById('tmKpiPool').textContent = (d.activeCores || 0) + ' / ' + (d.maxCloudCores || 88) + ' 核活跃';
+        pill.classList.remove('off');
+        lbl.textContent = '实时同步中';
+
+        var n = d.logicalCores || (d.perCorePct ? d.perCorePct.length : 96);
+        ensureTiles(n);
+        var arr = d.perCorePct || [];
+        for (var i = 0; i < n; i++) {
+          styleTile(tiles[i], i < arr.length ? arr[i] : 0);
+        }
+
+        document.getElementById('tmCpuModel').textContent = d.cpuModel || 'AMD Eng Sample: 100-000000894-04';
+        document.getElementById('tmUtil').textContent = Math.round(d.totalPct || 0) + '%';
+        document.getElementById('tmClock').textContent = (d.curClockGhz || d.baseClockGhz || 2.15).toFixed(2) + ' GHz';
+        document.getElementById('tmProc').textContent = d.processCount ? String(d.processCount) : '--';
+        document.getElementById('tmThread').textContent = d.threadCount ? String(d.threadCount) : '--';
+        document.getElementById('tmHandle').textContent = d.handleCount ? String(d.handleCount) : '--';
+        document.getElementById('tmUptime').textContent = fmtUptime(d.uptimeSec);
+
+        document.getElementById('tmSpBase').textContent = (d.baseClockGhz || 2.15).toFixed(2) + ' GHz';
+        document.getElementById('tmSpCores').textContent = String(n);
+        document.getElementById('tmSpLogical').textContent = String(n);
+
+        document.getElementById('tmNps').textContent = fmtNps(d.liveNps);
+        document.getElementById('tmActiveCores').textContent = (d.activeCores || 0) + ' / ' + (d.maxCloudCores || 88) + ' 核';
+        document.getElementById('tmAnalyzers').textContent = String(d.activeAnalyzers || 0);
+        if (d.ramTotalMb > 0) {
+          document.getElementById('tmRam').textContent = (d.ramUsedMb / 1024).toFixed(1) + ' / ' + (d.ramTotalMb / 1024).toFixed(1) + ' GB';
+        }
+        document.getElementById('tmSyncText').textContent = '实时同步 · ' + new Date((d.ts || Math.floor(Date.now() / 1000)) * 1000).toLocaleTimeString();
       }
 
-      function pollInline() {
+      window._tmRerender = function () { if (lastData) render(lastData); };
+
+      function poll() {
         if (document.hidden) return;
-        fetch(httpsEndpoint, { cache: 'no-store' })
+        fetch(endpoint, { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { if (d && d.ok) renderInline(d); })
-          .catch(function () {});
+          .then(function (d) { if (d && d.ok) render(d); })
+          .catch(function () {
+            document.getElementById('tmLivePill').classList.add('off');
+            document.getElementById('tmLiveLabel').textContent = '连接重连中...';
+          });
       }
 
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
-      fetch(httpsEndpoint, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) {
-          if (tm) clearTimeout(tm);
-          return r.ok ? r.json() : null;
-        })
-        .then(function (d) {
-          if (d && d.ok) {
-            renderInline(d);
-            setInterval(pollInline, 2000);
-            document.addEventListener('visibilitychange', function () { if (!document.hidden) pollInline(); });
-          }
-        })
-        .catch(function () { if (tm) clearTimeout(tm); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+      ensureTiles(96);
+      poll();
+      setInterval(poll, 2000);
     }());
   </script>
 </body>
