@@ -481,6 +481,283 @@
       color: var(--text-3);
     }
 
+    /* Windows Task Manager Gray Real-Time Monitor Window */
+    .tm-window {
+      background: #f0f0f0;
+      border: 1px solid #c8c8c8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      color: #1a1a1a;
+      text-align: left;
+    }
+    html.dark .tm-window {
+      background: #202020;
+      border-color: #3a3a3a;
+      color: #f3f3f3;
+    }
+    .tm-titlebar {
+      background: #e5e5e5;
+      border-bottom: 1px solid #cfcfcf;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    html.dark .tm-titlebar {
+      background: #292929;
+      border-bottom-color: #3a3a3a;
+    }
+    .tm-title-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tm-win-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: #117dbb;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .tm-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e6f4ea;
+      color: #107c10;
+    }
+    html.dark .tm-live-pill {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+    }
+    .tm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .tm-body {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+    }
+    .tm-sidebar {
+      background: #ececec;
+      border-right: 1px solid #d4d4d4;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    html.dark .tm-sidebar {
+      background: #1b1b1b;
+      border-right-color: #343434;
+    }
+    .tm-nav-card {
+      background: #f7f7f7;
+      border: 1px solid #d8d8d8;
+      border-radius: 7px;
+      padding: 11px 12px;
+    }
+    .tm-nav-card.active {
+      background: #e1effa;
+      border-color: #117dbb;
+    }
+    html.dark .tm-nav-card {
+      background: #252525;
+      border-color: #363636;
+    }
+    html.dark .tm-nav-card.active {
+      background: #293845;
+      border-color: #4cc2ff;
+    }
+    .tm-nav-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .tm-nav-sub {
+      font-size: 12px;
+      color: #5c5c5c;
+      margin-top: 2px;
+    }
+    html.dark .tm-nav-sub { color: #b5b5b5; }
+    .tm-main {
+      background: #f6f6f6;
+      padding: 20px 22px;
+    }
+    html.dark .tm-main { background: #232323; }
+    .tm-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tm-header-row h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .tm-cpu-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #555;
+    }
+    html.dark .tm-cpu-name { color: #bdbdbd; }
+    .tm-inline-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      background: #ffffff;
+      border: 1px solid #8bc3e8;
+      padding: 5px;
+      margin-bottom: 14px;
+    }
+    html.dark .tm-inline-grid {
+      background: #1a1a1a;
+      border-color: #3c6985;
+    }
+    .tm-inline-cell {
+      position: relative;
+      height: 36px;
+      border: 1px solid #dcebf5;
+      background: #fff;
+      overflow: hidden;
+    }
+    html.dark .tm-inline-cell {
+      border-color: #2f3b44;
+      background: #1f1f1f;
+    }
+    .tm-inline-cell canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tm-inline-cell span {
+      position: absolute;
+      right: 2px;
+      bottom: 0;
+      font-size: 9px;
+      font-family: ui-monospace, Consolas, monospace;
+      color: #555;
+      pointer-events: none;
+    }
+    html.dark .tm-inline-cell span { color: #aaa; }
+    .tm-launch-panel {
+      background: #ffffff;
+      border: 1px solid #8bc3e8;
+      border-radius: 6px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      background-image:
+        linear-gradient(to right, rgba(17, 125, 187, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 125, 187, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html.dark .tm-launch-panel {
+      background-color: #1b1b1b;
+      border-color: #3c6985;
+      background-image:
+        linear-gradient(to right, rgba(76, 194, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(76, 194, 255, 0.08) 1px, transparent 1px);
+    }
+    .tm-launch-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .tm-launch-desc {
+      margin: 0 0 16px;
+      font-size: 13.8px;
+      color: #4a4a4a;
+      line-height: 1.65;
+    }
+    html.dark .tm-launch-desc { color: #c4c4c4; }
+    .tm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .tm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #117dbb;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: filter .15s, transform .15s;
+    }
+    .tm-btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .tm-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8e8e8;
+      color: #1a1a1a;
+      border: 1px solid #c6c6c6;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    html.dark .tm-btn-ghost {
+      background: #2f2f2f;
+      color: #f3f3f3;
+      border-color: #4a4a4a;
+    }
+    .tm-btn-ghost:hover { border-color: #117dbb; color: #117dbb; }
+    .tm-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .tm-metric {
+      background: #ececec;
+      border: 1px solid #d6d6d6;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    html.dark .tm-metric {
+      background: #2a2a2a;
+      border-color: #3a3a3a;
+    }
+    .tm-metric-k {
+      font-size: 11.5px;
+      color: #666;
+    }
+    html.dark .tm-metric-k { color: #a8a8a8; }
+    .tm-metric-v {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tm-metric-v.accent { color: #117dbb; }
+    html.dark .tm-metric-v.accent { color: #4cc2ff; }
+    .tm-metric-v.green { color: #107c10; }
+    html.dark .tm-metric-v.green { color: #5ad469; }
+
     /* Download card */
     .dl-box {
       max-width: 720px;
@@ -553,12 +830,17 @@
       .prep-grid { grid-template-columns: 1fr; }
       .phone-frame { max-width: 310px; margin: 0 auto; }
       .cloud-card { grid-template-columns: 1fr; padding: 24px; }
+      .tm-body { grid-template-columns: 1fr; }
+      .tm-sidebar { border-right: 0; border-bottom: 1px solid #d4d4d4; flex-direction: row; overflow-x: auto; }
+      .tm-inline-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .tm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .feat-grid { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 44px; }
       .band { padding: 54px 0; }
+      .tm-inline-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -575,6 +857,7 @@
       <nav class="nav-links">
         <a href="#features">核心定位</a>
         <a href="#prep">定向备赛</a>
+        <a href="#live-monitor">实时算力监控</a>
         <a href="#cloud-trial">免费云算力</a>
         <a href="#download">安卓下载</a>
       </nav>
@@ -606,6 +889,9 @@
       <div class="hero-cta">
         <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.4/JingYeXiangQi-v0.9.4-Android.apk">
           ↓ 下载安卓版 v0.9.4
+        </a>
+        <a class="btn-secondary" href="#live-monitor">
+          实时 96 核任务管理器
         </a>
         <a class="btn-secondary" href="#cloud-trial">
           进官方群免费领云算力
@@ -682,8 +968,91 @@
     </div>
   </section>
 
+  <!-- Real-Time 96-Core Windows Task Manager Monitor -->
+  <section id="live-monitor" class="band">
+    <div class="container">
+      <div class="section-head">
+        <h2>96 核真实物理算力 · 实时任务管理器</h2>
+        <p>算力公开透明、拒绝虚标 K 值。直采 Windows 物理主机内核全部 96 个逻辑处理器占用与引擎实时汇总节点速度。</p>
+      </div>
+
+      <div class="tm-window">
+        <div class="tm-titlebar">
+          <div class="tm-title-left">
+            <span class="tm-win-icon">性能</span>
+            <span>任务管理器 · 静夜象棋 96 核物理算力主机</span>
+          </div>
+          <span class="tm-live-pill" id="tmLivePill">
+            <span class="tm-dot"></span>
+            <span id="tmLiveLabel">Windows 内核实时直采 · 每 2 秒刷新</span>
+          </span>
+        </div>
+
+        <div class="tm-body">
+          <div class="tm-sidebar">
+            <div class="tm-nav-card active">
+              <div class="tm-nav-title">CPU (96 逻辑处理器)</div>
+              <div class="tm-nav-sub" id="tmSideCpu">AMD EPYC · 88 核云算力池</div>
+            </div>
+            <div class="tm-nav-card">
+              <div class="tm-nav-title">物理内存</div>
+              <div class="tm-nav-sub" id="tmSideRam">64 GB DDR4 ECC</div>
+            </div>
+            <div class="tm-nav-card">
+              <div class="tm-nav-title">真实云算力汇总</div>
+              <div class="tm-nav-sub" id="tmSideNps">与 CPU 核心波浪实时同步</div>
+            </div>
+          </div>
+
+          <div class="tm-main">
+            <div class="tm-header-row">
+              <h3>CPU 性能监控</h3>
+              <span class="tm-cpu-name" id="tmCpuModel">AMD EPYC 96-Core 物理算力服务器 · 3 NUMA 硬件域</span>
+            </div>
+
+            <!-- Inline 96-core live canvas (auto-enabled when HTTPS telemetry endpoint is active) -->
+            <div id="tmInlineGrid" class="tm-inline-grid" style="display:none"></div>
+
+            <!-- Authentic Windows Task Manager launch panel (always works across PC/Mobile/WeChat/QQ) -->
+            <div id="tmLaunchPanel" class="tm-launch-panel">
+              <p class="tm-launch-title">查看全部 96 个逻辑核心实时波浪图与真实 K 值</p>
+              <p class="tm-launch-desc">
+                采用与 Windows 任务管理器同源的底层内核采样，实时展示 CPU 0 ~ CPU 95 每个逻辑核心的真实负载波动、动态物理核心切片分配与当前活跃云引擎汇总 K 值——算力高低一目了然，绝无虚假 K 值。
+              </p>
+              <div class="tm-actions">
+                <a class="tm-btn-primary" href="http://49.233.217.39:9878/monitor" target="_blank" rel="noopener">
+                  打开 96 核实时任务管理器大屏 →
+                </a>
+                <button class="tm-btn-ghost" type="button" onclick="copyMonitorURL()">复制监控大屏链接</button>
+              </div>
+            </div>
+
+            <div class="tm-metrics">
+              <div class="tm-metric">
+                <div class="tm-metric-k">物理核心规格</div>
+                <div class="tm-metric-v accent" id="tmKpiCores">96 逻辑处理器</div>
+              </div>
+              <div class="tm-metric">
+                <div class="tm-metric-k">实时总利用率 / 实时 K 值</div>
+                <div class="tm-metric-v green" id="tmKpiLive">实时同步中</div>
+              </div>
+              <div class="tm-metric">
+                <div class="tm-metric-k">云算力独享核心池</div>
+                <div class="tm-metric-v" id="tmKpiPool">88 核独享切片</div>
+              </div>
+              <div class="tm-metric">
+                <div class="tm-metric-k">核心隔离策略</div>
+                <div class="tm-metric-v" id="tmKpiNuma">NUMA 硬件防争抢</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Free Cloud Compute Trial + Official QQ Group -->
-  <section id="cloud-trial" class="band">
+  <section id="cloud-trial" class="band band-alt">
     <div class="container">
       <div class="cloud-card">
         <div>
@@ -711,7 +1080,7 @@
   </section>
 
   <!-- Download Section -->
-  <section id="download" class="band band-alt">
+  <section id="download" class="band">
     <div class="container">
       <div class="section-head">
         <h2>下载静夜象棋</h2>
@@ -763,29 +1132,141 @@
     }());
 
     function copyQQ() {
-      var num = '1073738233';
+      copyTextWithToast('1073738233', '已复制官方 QQ 群号：1073738233');
+    }
+
+    function copyMonitorURL() {
+      copyTextWithToast('http://49.233.217.39:9878/monitor', '已复制 96 核实时任务管理器链接');
+    }
+
+    function copyTextWithToast(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(showToast).catch(fallbackCopy);
+        navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(fallbackCopy);
       } else {
         fallbackCopy();
       }
       function fallbackCopy() {
         var ta = document.createElement('textarea');
-        ta.value = num;
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         try { document.execCommand('copy'); } catch (_) {}
         document.body.removeChild(ta);
-        showToast();
+        showToast(msg);
       }
     }
 
-    function showToast() {
+    function showToast(msg) {
       var el = document.getElementById('toast');
+      if (msg) el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
     }
+
+    // Auto-probe optional HTTPS telemetry mirror (port 21000) so if IP-HTTPS is enabled later,
+    // the 96-core live Windows Task Manager waveform renders directly inline inside GitHub Pages!
+    (function probeInlineTelemetry() {
+      var httpsEndpoint = 'https://49.233.217.39:21000/api/public/telemetry';
+      var gridEl = document.getElementById('tmInlineGrid');
+      var launchEl = document.getElementById('tmLaunchPanel');
+      if (!gridEl || !launchEl) return;
+      var canvases = [], labels = [];
+
+      function ensureCells(n) {
+        if (canvases.length === n) return;
+        gridEl.innerHTML = '';
+        canvases = []; labels = [];
+        for (var i = 0; i < n; i++) {
+          var cell = document.createElement('div');
+          cell.className = 'tm-inline-cell';
+          var cv = document.createElement('canvas');
+          cv.width = 76; cv.height = 36;
+          var sp = document.createElement('span');
+          sp.textContent = '0%';
+          cell.appendChild(cv); cell.appendChild(sp);
+          gridEl.appendChild(cell);
+          canvases.push(cv); labels.push(sp);
+        }
+      }
+
+      function drawCell(cv, hist, coreIdx) {
+        var w = cv.width, h = cv.height, ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+        var dark = document.documentElement.classList.contains('dark');
+        ctx.strokeStyle = dark ? '#2f3b44' : '#e3eff7';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+        ctx.stroke();
+        if (!hist || !hist.length) return;
+        var slots = 30, dx = w / (slots - 1), start = Math.max(0, slots - hist.length);
+        ctx.beginPath();
+        for (var s = 0; s < hist.length; s++) {
+          var v = (hist[s] && coreIdx < hist[s].length) ? hist[s][coreIdx] : 0;
+          var x = (start + s) * dx;
+          var y = h - (Math.max(0, Math.min(100, v)) / 100) * (h - 2) - 1;
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = dark ? '#4cc2ff' : '#117dbb';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        ctx.lineTo((start + hist.length - 1) * dx, h);
+        ctx.lineTo(start * dx, h);
+        ctx.closePath();
+        ctx.fillStyle = dark ? 'rgba(76,194,255,0.18)' : 'rgba(17,125,187,0.16)';
+        ctx.fill();
+      }
+
+      function fmtNps(n) {
+        if (!n || n <= 0) return '0 K/s';
+        if (n >= 1000000) return (n / 1000000).toFixed(2) + ' MN/s';
+        return Math.round(n / 1000).toLocaleString() + ' K/s';
+      }
+
+      function renderInline(d) {
+        if (!d || !d.online) return;
+        var n = d.logicalCores || (d.perCorePct ? d.perCorePct.length : 96);
+        ensureCells(n);
+        gridEl.style.display = 'grid';
+        launchEl.style.padding = '12px 16px';
+        var hist = d.coreHistory || [], cur = d.perCorePct || [];
+        for (var c = 0; c < n; c++) {
+          labels[c].textContent = (c < cur.length ? cur[c] : 0) + '%';
+          drawCell(canvases[c], hist, c);
+        }
+        document.getElementById('tmLiveLabel').textContent = '实时直连同步 · ' + d.totalPct.toFixed(1) + '%';
+        document.getElementById('tmSideCpu').textContent = d.totalPct.toFixed(1) + '% · ' + n + ' 核';
+        document.getElementById('tmSideRam').textContent = (d.ramUsedMb / 1024).toFixed(1) + ' / ' + (d.ramTotalMb / 1024).toFixed(1) + ' GB';
+        document.getElementById('tmSideNps').textContent = fmtNps(d.liveNps) + ' · ' + (d.activeCores || 0) + '核活跃';
+        document.getElementById('tmKpiLive').textContent = d.totalPct.toFixed(1) + '% · ' + fmtNps(d.liveNps);
+        document.getElementById('tmKpiPool').textContent = (d.activeCores || 0) + ' / ' + (d.maxCloudCores || 88) + ' 核活跃';
+      }
+
+      function pollInline() {
+        if (document.hidden) return;
+        fetch(httpsEndpoint, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && d.ok) renderInline(d); })
+          .catch(function () {});
+      }
+
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+      fetch(httpsEndpoint, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (tm) clearTimeout(tm);
+          return r.ok ? r.json() : null;
+        })
+        .then(function (d) {
+          if (d && d.ok) {
+            renderInline(d);
+            setInterval(pollInline, 2000);
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) pollInline(); });
+          }
+        })
+        .catch(function () { if (tm) clearTimeout(tm); });
+    }());
   </script>
 </body>
 </html>
