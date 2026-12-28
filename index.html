@@ -838,7 +838,7 @@
       <a class="brand" href="#">
         <img src="assets/logo.png" alt="静夜象棋">
         <span>静夜象棋</span>
-        <span class="ver-pill">v0.95.1</span>
+        <span class="ver-pill">v0.95.2</span>
       </a>
       <nav class="nav-links">
         <a href="#features">核心定位</a>
@@ -850,7 +850,7 @@
       <div class="nav-actions">
         <button class="theme-btn" id="themeBtn" type="button" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
         <a class="nav-dl" href="#download">
-          下载 v0.95.1
+          下载 v0.95.2
         </a>
       </div>
     </div>
@@ -874,7 +874,7 @@
 
       <div class="hero-cta">
         <a class="btn-primary" href="#download">
-          ↓ 下载安卓 / 苹果版 v0.95.1
+          ↓ 下载安卓 / 苹果版 v0.95.2
         </a>
         <a class="btn-secondary" href="#live-monitor">
           实时 96 核任务管理器
@@ -1056,7 +1056,7 @@
   <section id="download" class="band">
     <div class="container">
       <div class="section-head">
-        <h2>下载静夜象棋 · v0.95.1</h2>
+        <h2>下载静夜象棋 · v0.95.2</h2>
         <p>同步提供 Android 与 iOS（自签名版 / 巨魔版）三个官方安装包，打开即进拆棋界面，无广告干扰。</p>
       </div>
 
@@ -1073,7 +1073,7 @@
             </div>
           </div>
           <div>
-            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.1/JingYeXiangQi-v0.95.1-Android.apk">
+            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.2/JingYeXiangQi-v0.95.2-Android.apk">
               ↓ 下载安卓版 APK (110 MB)
             </a>
             <div class="dl-sub">
@@ -1094,7 +1094,7 @@
             </div>
           </div>
           <div>
-            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.1/JingYeXiangQi-v0.95.1-iOS-Unsigned.ipa">
+            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.2/JingYeXiangQi-v0.95.2-iOS-Unsigned.ipa">
               ↓ 下载苹果自签名 IPA (111 MB)
             </a>
             <div class="dl-sub">
@@ -1114,7 +1114,7 @@
             </div>
           </div>
           <div>
-            <a class="btn-secondary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.1/JingYeXiangQi-v0.95.1-iOS-TrollStore.ipa">
+            <a class="btn-secondary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.2/JingYeXiangQi-v0.95.2-iOS-TrollStore.ipa">
               ↓ 下载巨魔版 IPA (111 MB)
             </a>
             <div class="dl-sub">
@@ -1125,8 +1125,8 @@
       </div>
 
       <div class="dl-changelog">
-        <strong>v0.95.1 更新亮点：</strong>
-        iOS 版正式上线（自签名版与 TrollStore 巨魔版），功能与安卓版全面对齐：内置官方皮卡鱼 2026-09-25 离线引擎，支持导入静态 ARM64 外置 UCI / UCCI 引擎与自定义 NNUE 权重，六套云引擎规则预设及参数自定义、剑过无声开局库、外置 XQB / OBK 开局库、中国象棋云库、拍照与相册识图、多分支棋谱管理全部可用。双端引擎列表统一为「本地皮卡鱼 0925（默认）→ 账号授权核数的云引擎预设 → 外置引擎」；关闭分析模式后冻结保留当前思考细节与箭头，不再清空；移除未启动引擎时的冗余提示文字；修复分析卡顿、闪退、假死与引擎异常，前后台切换与断线重连更稳定。
+        <strong>v0.95.2 更新亮点：</strong>
+        重点修复拍照 / 相册识图在 WiFi 网络下失败的问题：识图请求优先走标准 HTTPS 443 通道，避开部分 WiFi 对 9878 非标准端口的拦截和对明文 HTTP 的劫持，443 不可用时自动回退原通道；上传与服务端处理总超时由 18 秒放宽到 45 秒，慢速 WiFi 不再提前超时；选图压缩在保持 ≤1280px 清晰度的前提下按约 380KB 上限逐级压缩，弱网更省流量、上传更快；WiFi 认证页拦截 / 超时 / 无法连接 / 限流等错误分别给出明确中文提示。Android、iOS 自签名版与 iOS 巨魔版三包同步更新至 0.95.2（构建号 16），双端功能保持一致。
       </div>
     </div>
   </section>
