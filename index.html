@@ -1095,7 +1095,7 @@
           </div>
           <div>
             <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.95.2/JingYeXiangQi-v0.95.2-iOS-Unsigned.ipa">
-              ↓ 下载苹果自签名 IPA (111 MB)
+              ↓ 下载苹果自签名 IPA (110 MB)
             </a>
             <div class="dl-sub">
               推荐 Windows 电脑配合 Sideloadly 或爱思助手签名安装至 iPhone（需 iOS 15.0 及以上），首次打开请在「设置 → 通用 → VPN 与设备管理」信任证书。
@@ -1126,7 +1126,7 @@
 
       <div class="dl-changelog">
         <strong>v0.95.2 更新亮点：</strong>
-        重点修复拍照 / 相册识图在 WiFi 网络下失败的问题：识图请求优先走标准 HTTPS 443 通道，避开部分 WiFi 对 9878 非标准端口的拦截和对明文 HTTP 的劫持，443 不可用时自动回退原通道；上传与服务端处理总超时由 18 秒放宽到 45 秒，慢速 WiFi 不再提前超时；选图压缩在保持 ≤1280px 清晰度的前提下按约 380KB 上限逐级压缩，弱网更省流量、上传更快；WiFi 认证页拦截 / 超时 / 无法连接 / 限流等错误分别给出明确中文提示。Android、iOS 自签名版与 iOS 巨魔版三包同步更新至 0.95.2（构建号 16），双端功能保持一致。
+        重点修复拍照 / 相册识图在 WiFi 网络下失败的问题：识图请求优先走标准 HTTPS 443 通道，避开部分 WiFi 对 9878 非标准端口的拦截和对明文 HTTP 的劫持，443 不可用时自动回退原通道；上传与服务端处理总超时由 18 秒放宽到 45 秒，慢速 WiFi 不再提前超时；选图压缩在保持 ≤1280px 清晰度的前提下按约 380KB 上限逐级压缩，弱网更省流量、上传更快；WiFi 认证页拦截 / 超时 / 无法连接 / 限流等错误分别给出明确中文提示。同时修复苹果端（iOS）内置皮卡鱼 2026-09-25 本地算力偏低问题，改为 ARM64 NEON 原生编译满速运行（保留外置静态 ARM64 引擎导入支持）。Android、iOS 自签名版与 iOS 巨魔版三包同步更新至 0.95.2（构建号 16），双端功能保持一致。
       </div>
     </div>
   </section>
