@@ -691,37 +691,88 @@
     }
     html.dark .tm-cloud-bar strong { color: #f2f2f2; }
 
-    /* Download card */
+    /* Download cards (3-edition grid: Android APK + iOS Unsigned + iOS TrollStore) */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
     .dl-box {
-      max-width: 720px;
-      margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 32px;
+      padding: 26px 22px;
       box-shadow: var(--shadow);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s, border-color .18s;
+    }
+    .dl-box:hover { transform: translateY(-3px); border-color: var(--brand-ring); }
+    .dl-box.featured {
+      border-color: var(--brand-ring);
+      box-shadow: var(--shadow-lg);
+    }
+    .dl-platform {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 auto 12px;
+    }
+    .dl-platform.android { background: var(--brand-soft); color: var(--brand); }
+    .dl-platform.ios { background: var(--blue-soft); color: var(--blue); }
+    .dl-platform.troll { background: var(--accent-soft); color: var(--accent); }
+    .dl-box h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
     }
     .dl-meta {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0 24px;
+      gap: 7px;
+      margin: 14px 0 20px;
     }
     .dl-chip {
-      font-size: 13px;
+      font-size: 12.2px;
       font-weight: 600;
       color: var(--text-2);
       background: var(--bg-band);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 99px;
     }
-    .dl-foot {
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--text-3);
+    .dl-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 14.5px;
     }
+    .dl-sub {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-3);
+      line-height: 1.55;
+    }
+    .dl-changelog {
+      max-width: 960px;
+      margin: 24px auto 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.7;
+      text-align: left;
+    }
+    .dl-changelog strong { color: var(--text); }
 
     /* Footer */
     footer {
@@ -760,6 +811,7 @@
 
     @media (max-width: 960px) {
       .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .dl-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
       .prep-grid { grid-template-columns: 1fr; }
       .phone-frame { max-width: 310px; margin: 0 auto; }
       .cloud-card { grid-template-columns: 1fr; padding: 24px; }
@@ -786,19 +838,19 @@
       <a class="brand" href="#">
         <img src="assets/logo.png" alt="静夜象棋">
         <span>静夜象棋</span>
-        <span class="ver-pill">v0.9.4</span>
+        <span class="ver-pill">v0.9.5</span>
       </a>
       <nav class="nav-links">
         <a href="#features">核心定位</a>
         <a href="#prep">定向备赛</a>
         <a href="#live-monitor">实时算力监控</a>
         <a href="#cloud-trial">免费云算力</a>
-        <a href="#download">安卓下载</a>
+        <a href="#download">安卓 / 苹果下载</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-btn" id="themeBtn" type="button" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
-        <a class="nav-dl" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.4/JingYeXiangQi-v0.9.4-Android.apk">
-          下载 v0.9.4
+        <a class="nav-dl" href="#download">
+          下载 v0.9.5
         </a>
       </div>
     </div>
@@ -821,8 +873,8 @@
       </p>
 
       <div class="hero-cta">
-        <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.4/JingYeXiangQi-v0.9.4-Android.apk">
-          ↓ 下载安卓版 v0.9.4
+        <a class="btn-primary" href="#download">
+          ↓ 下载安卓 / 苹果版 v0.9.5
         </a>
         <a class="btn-secondary" href="#live-monitor">
           实时 96 核任务管理器
@@ -1004,24 +1056,77 @@
   <section id="download" class="band">
     <div class="container">
       <div class="section-head">
-        <h2>下载静夜象棋</h2>
-        <p>当前提供 Android 版本，打开即进拆棋界面，无广告干扰。</p>
+        <h2>下载静夜象棋 · v0.9.5</h2>
+        <p>同步提供 Android 与 iOS（自签名版 / 巨魔版）三个官方安装包，打开即进拆棋界面，无广告干扰。</p>
       </div>
 
-      <div class="dl-box">
-        <h3 style="margin:0;font-size:22px;font-weight:900;">静夜象棋 Android 版 · v0.9.4</h3>
-        <div class="dl-meta">
-          <span class="dl-chip">Android 6.0+ (ARM64)</span>
-          <span class="dl-chip">全格式本地棋谱 + 实体/截图识图</span>
-          <span class="dl-chip">外置 XQB/OBK 库 + 引擎在线更新</span>
-          <span class="dl-chip">v0.9.3 可直接覆盖升级</span>
+      <div class="dl-grid">
+        <div class="dl-box featured">
+          <div>
+            <span class="dl-platform android">Android · 官方签名版</span>
+            <h3>安卓版 (APK)</h3>
+            <div class="dl-meta">
+              <span class="dl-chip">Android 6.0+ (ARM64)</span>
+              <span class="dl-chip">独立云库栏</span>
+              <span class="dl-chip">外置 UCI / UCCI 引擎</span>
+              <span class="dl-chip">v0.9.4 直接覆盖升级</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.5/JingYeXiangQi-v0.9.5-Android.apk">
+              ↓ 下载安卓版 APK (110 MB)
+            </a>
+            <div class="dl-sub">
+              自带离线拆棋引擎与剑过无声库，支持导入外置 XQB / OBK 库与外置 ARM64 引擎，登录后可一键切换云算力。
+            </div>
+          </div>
         </div>
-        <a class="btn-primary" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.4/JingYeXiangQi-v0.9.4-Android.apk">
-          ↓ 立即下载安装包 (APK)
-        </a>
-        <div class="dl-foot">
-          v0.9.4 修复变例显示异常与云算力停滞重连、单步上限升至 10 分钟，全面新增本地全格式棋谱库、外置 XQB/OBK 开局库、引擎权重在线更新及实体/截图识图。
+
+        <div class="dl-box">
+          <div>
+            <span class="dl-platform ios">iOS · 无签名自签版</span>
+            <h3>苹果自签名版 (IPA)</h3>
+            <div class="dl-meta">
+              <span class="dl-chip">iOS 13.0+</span>
+              <span class="dl-chip">爱思助手 / Sideloadly</span>
+              <span class="dl-chip">AltStore / SideStore</span>
+              <span class="dl-chip">免越狱安装</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-primary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.5/JingYeXiangQi-v0.9.5-iOS-Unsigned.ipa">
+              ↓ 下载苹果自签名 IPA (41 MB)
+            </a>
+            <div class="dl-sub">
+              推荐 Windows 电脑配合 Sideloadly 或爱思助手签名安装至 iPhone，首次打开请在「设置 → 通用 → VPN 与设备管理」信任证书。
+            </div>
+          </div>
         </div>
+
+        <div class="dl-box">
+          <div>
+            <span class="dl-platform troll">iOS · Ad-Hoc 巨魔版</span>
+            <h3>苹果巨魔版 (TrollStore)</h3>
+            <div class="dl-meta">
+              <span class="dl-chip">TrollStore 巨魔商店</span>
+              <span class="dl-chip">LiveContainer</span>
+              <span class="dl-chip">无需 7 天续签</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-secondary dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v0.9.5/JingYeXiangQi-v0.9.5-iOS-TrollStore.ipa">
+              ↓ 下载巨魔版 IPA (41 MB)
+            </a>
+            <div class="dl-sub">
+              已做 Ad-Hoc 签名，支持巨魔商店（TrollStore）与 LiveContainer 直接导入永久使用，无需 Apple ID 重签。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-changelog">
+        <strong>v0.9.5 更新亮点：</strong>
+        彻底修复本地与云端分析偶发卡顿；关闭分析模式自动冻结保留当前思考细节与箭头；修复中国象棋云库并独立置于底部「引擎｜开局库｜云库｜棋谱」四栏工作区；新增云端多规则预设细微参数自定义及安卓外置 UCI / UCCI 引擎导入；棋谱导航改用红黑分色直观显示（去除冗余红黑字样与变数括号）；棋盘下方中间播放键支持自定义毫秒间隔自动连播至分支末招。
       </div>
     </div>
   </section>
