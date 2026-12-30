@@ -1,0 +1,11 @@
+{
+  "app": "jieqi",
+  "latestVersion": "1.0.4",
+  "latestBuild": 5,
+  "forceUpdate": false,
+  "title": "发现新版本 静夜揭棋 v1.0.4",
+  "changelog": "1. 新增静夜揭棋专属非强制更新检查（独立读取静夜揭棋版本清单，绝不强制弹窗）\n2. 修复连线搜索守护在局部变招时误覆写 AB-JChess 最佳着法的问题\n3. 保持 100% 本地离线 AB-JChess 2.1 揭棋内核、153 套明暗棋子与无偏移直线箭头",
+  "downloadUrl": "https://gh-proxy.com/https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.4/JingYeJieQi-v1.0.4-Android.apk",
+  "websiteUrl": "https://jingye-xiangqi.github.io/",
+  "updatedAt": 1798642000
+}
