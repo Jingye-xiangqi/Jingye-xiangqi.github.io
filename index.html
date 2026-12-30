@@ -26,6 +26,7 @@
       --brand-hover: #a51818;
       --brand-soft: rgba(200, 30, 30, 0.08);
       --brand-ring: rgba(200, 30, 30, 0.22);
+      --ok: #16a34a;
       --nav-bg: rgba(255, 255, 255, 0.86);
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
       --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
@@ -42,6 +43,7 @@
       --brand-hover: #dc2626;
       --brand-soft: rgba(239, 68, 68, 0.14);
       --brand-ring: rgba(239, 68, 68, 0.28);
+      --ok: #22c55e;
       --nav-bg: rgba(15, 23, 42, 0.86);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
       --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.48);
@@ -135,7 +137,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 48px 20px 56px;
+      padding: 44px 20px 50px;
     }
     .container {
       width: 100%;
@@ -149,7 +151,7 @@
       letter-spacing: -0.025em;
     }
     .subtitle {
-      margin: 10px 0 38px;
+      margin: 10px 0 36px;
       font-size: 15px;
       color: var(--text-2);
     }
@@ -232,6 +234,53 @@
       color: var(--text-3);
     }
 
+    .mirror-bar {
+      margin-top: 26px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+    .mirror-label {
+      margin-right: 2px;
+    }
+    .mirror-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-2);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .mirror-btn:hover {
+      border-color: var(--brand-ring);
+      color: var(--brand);
+    }
+    .mirror-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .mirror-dot {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .mirror-btn.active .mirror-dot {
+      display: inline-block;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 20px;
@@ -272,7 +321,7 @@
     .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
-      main { padding: 34px 16px 44px; }
+      main { padding: 32px 16px 40px; }
       .dl-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
       .dl-card { padding: 28px 22px 24px; }
     }
@@ -296,14 +345,14 @@
   <main>
     <div class="container">
       <h1>静夜棋软</h1>
-      <p class="subtitle">安卓端官方下载</p>
+      <p class="subtitle">安卓端官方下载 · 国内直连加速</p>
 
       <div class="dl-grid">
         <section class="dl-card">
           <img class="app-icon" src="assets/logo.png" alt="静夜象棋图标">
           <h2 class="card-title">静夜象棋 <span class="ver-pill">v1.1.1</span></h2>
           <p class="card-desc">象棋拆棋 · 智能连线</p>
-          <a class="dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v1.1.1/JingYeXiangQi-v1.1.1-Android.apk">
+          <a class="dl-btn" data-apk="xiangqi" rel="noopener" href="https://gh-proxy.com/https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v1.1.1/JingYeXiangQi-v1.1.1-Android.apk">
             ↓ 下载安卓版 APK
           </a>
           <div class="card-meta">Android ARM64 · 121 MB</div>
@@ -313,11 +362,20 @@
           <img class="app-icon" src="assets/jieqi-logo.png" alt="静夜揭棋图标">
           <h2 class="card-title">静夜揭棋 <span class="ver-pill">v1.0.0</span></h2>
           <p class="card-desc">本地揭棋 · 智能连线</p>
-          <a class="dl-btn" href="https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.0/JingYeJieQi-v1.0.0-Android.apk">
+          <a class="dl-btn" data-apk="jieqi" rel="noopener" href="https://gh-proxy.com/https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.0/JingYeJieQi-v1.0.0-Android.apk">
             ↓ 下载安卓版 APK
           </a>
           <div class="card-meta">Android ARM64 · 68 MB</div>
         </section>
+      </div>
+
+      <div class="mirror-bar" id="mirrorBar" aria-label="下载线路选择">
+        <span class="mirror-label">下载线路</span>
+        <button class="mirror-btn active" type="button" data-mirror="0"><span class="mirror-dot"></span>加速 1</button>
+        <button class="mirror-btn" type="button" data-mirror="1"><span class="mirror-dot"></span>加速 2</button>
+        <button class="mirror-btn" type="button" data-mirror="2"><span class="mirror-dot"></span>加速 3</button>
+        <button class="mirror-btn" type="button" data-mirror="3"><span class="mirror-dot"></span>加速 4</button>
+        <button class="mirror-btn" type="button" data-mirror="4"><span class="mirror-dot"></span>GitHub</button>
       </div>
     </div>
   </main>
@@ -348,10 +406,100 @@
       });
     }());
 
+    (function () {
+      var APKS = {
+        xiangqi: 'https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/v1.1.1/JingYeXiangQi-v1.1.1-Android.apk',
+        jieqi: 'https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.0/JingYeJieQi-v1.0.0-Android.apk'
+      };
+      var PROBE = 'https://raw.githubusercontent.com/Jingye-xiangqi/Jingye-xiangqi.github.io/main/assets/favicon.png';
+      var MIRRORS = [
+        { name: '加速 1', prefix: 'https://gh-proxy.com/' },
+        { name: '加速 2', prefix: 'https://ghproxy.053000.xyz/' },
+        { name: '加速 3', prefix: 'https://g.blfrp.cn/' },
+        { name: '加速 4', prefix: 'https://gh-proxy.org/' },
+        { name: 'GitHub', prefix: '' }
+      ];
+
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.mirror-btn'));
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[data-apk]'));
+      var manual = false;
+      var autoPicked = false;
+
+      function applyMirror(idx, notify) {
+        var m = MIRRORS[idx] || MIRRORS[0];
+        links.forEach(function (a) {
+          var key = a.getAttribute('data-apk');
+          if (APKS[key]) a.href = m.prefix + APKS[key];
+        });
+        buttons.forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+        if (notify) showToast('已切换：' + m.name);
+      }
+
+      buttons.forEach(function (b, idx) {
+        b.addEventListener('click', function () {
+          manual = true;
+          applyMirror(idx, true);
+        });
+      });
+
+      // 自动探测国内加速节点，优先选中当前网络最快且真正返回有效资源的线路
+      var alive = 0;
+      var done = 0;
+      var total = MIRRORS.length - 1;
+      var bust = '?t=' + Date.now();
+
+      for (var i = 0; i < total; i++) {
+        (function (idx) {
+          var img = new Image();
+          var t0 = Date.now();
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            img.src = '';
+            finish(false, 0);
+          }, 4500);
+
+          function finish(ok, ms) {
+            done++;
+            if (ok) {
+              alive++;
+              buttons[idx].title = ms + ' ms';
+              if (!manual && !autoPicked) {
+                autoPicked = true;
+                applyMirror(idx, false);
+              }
+            } else {
+              buttons[idx].title = '响应超时';
+            }
+            if (done === total && alive === 0 && !manual) {
+              applyMirror(MIRRORS.length - 1, false);
+            }
+          }
+
+          img.onload = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            finish(img.naturalWidth > 0, Date.now() - t0);
+          };
+          img.onerror = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            finish(false, 0);
+          };
+          img.src = MIRRORS[idx].prefix + PROBE + bust;
+        }(i));
+      }
+    }());
+
     function copyQQ() {
       var text = '1073738233';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showToast).catch(fallback);
+        navigator.clipboard.writeText(text).then(function () { showToast('已复制 QQ 群号：1073738233'); }).catch(fallback);
       } else {
         fallback();
       }
@@ -362,12 +510,13 @@
         ta.select();
         try { document.execCommand('copy'); } catch (_) {}
         document.body.removeChild(ta);
-        showToast();
+        showToast('已复制 QQ 群号：1073738233');
       }
     }
 
-    function showToast() {
+    function showToast(msg) {
       var el = document.getElementById('toast');
+      if (msg) el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
