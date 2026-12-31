@@ -1,11 +1,11 @@
 {
   "app": "jieqi",
-  "latestVersion": "1.0.5",
-  "latestBuild": 6,
+  "latestVersion": "1.0.6",
+  "latestBuild": 7,
   "forceUpdate": false,
-  "title": "发现新版本 静夜揭棋 v1.0.5",
-  "changelog": "1. 彻底根治开启连线卡顿：独立双线程零阻塞录屏、延迟启动录屏直到视觉就绪、关闭 ONNX 线程自旋与主线程流式解压 NNUE\n2. 全面排查并修复 16 处连线隐患：修复状态栏/挖孔屏箭头像素偏移、横竖屏与分屏自动重建采集画布、息屏零耗电休眠、纯消失 4.5 秒动画遮挡保护与软重扫动画帧防护\n3. 修复无障碍手势越界保护、新局超时防卡死与后台零冗余 UI 重绘，保持纯本地 AB-JChess 2.1 与非强制更新",
-  "downloadUrl": "https://gh-proxy.com/https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.5/JingYeJieQi-v1.0.5-Android.apk",
+  "title": "发现新版本 静夜揭棋 v1.0.6",
+  "changelog": "1. 全面优化连线引擎：升级 ALL_OPT 2 线程零自旋算子融合与零 GC 复用缓冲，静止棋盘 8s/5s 自动休眠降耗，帧一致快速确认显著提速\n2. 全面修复连线稳定性：新增三层防幽灵点击保护（避免切换回合/动画后误重点击）、修复 _autoLivenessTimer 竞态、网格左偏/残局遮挡与 JJ 棋盘兼容\n3. 实测 100/100 轮极限动画零失误，修复 0.01s(10ms) 思考时间边界，保持纯本地 AB-JChess 2.1 与非强制更新",
+  "downloadUrl": "https://gh-proxy.com/https://github.com/Jingye-xiangqi/Jingye-xiangqi.github.io/releases/download/jieqi-v1.0.6/JingYeJieQi-v1.0.6-Android.apk",
   "websiteUrl": "https://jingye-xiangqi.github.io/",
-  "updatedAt": 1798657200
+  "updatedAt": 1798710900
 }
